@@ -9,7 +9,7 @@
 @media(max-width:760px){.builder{display:block}.config{border:0;min-height:auto}.view{width:100%;aspect-ratio:auto;min-height:0;height:clamp(310px,46svh,490px);top:62px;z-index:4;border-bottom:1px solid var(--line)}.view canvas{top:26px;height:calc(100% - 121px);width:100%}.view-head{padding:9px 10px;font-size:10px}.view-foot{bottom:0;padding:3px 4px 7px;font-size:11px}#editor{bottom:29px;left:0;right:0;gap:5px;flex-direction:column}.editBtns button{font-size:12px;padding:6px 12px}#stones button{width:26px;height:26px;border-width:2px}.config .opt{font-size:12px}.config .gem{width:34px;height:34px}.config .gemrow{justify-content:space-between;gap:4px}#atlas,#sizeDialog{padding:20px}.config{position:relative}.config .optionrow{gap:4px}.config .opt svg{width:17px}.config-title h3{font-size:30px}#sizeGuide{font-size:13px;gap:6px}.view #resetView{font-size:11px}}@media(max-height:570px){.view{position:relative;top:0}}#stoneScale{position:absolute;top:51px;left:50%;transform:translateX(-50%);width:min(87%,380px);z-index:2}#mmLine,.trackMM{display:flex;align-items:center;justify-content:space-between;gap:12px}#mmLine{font-size:14px;letter-spacing:-.02em}#howMM{font-weight:bold;font-variant-numeric:tabular-nums;color:var(--blue)}.trackMM{margin-top:4px}.trackMM button{width:34px;height:34px;flex-shrink:0;background:#ffffffa8;border:1px solid #0002;border-radius:50%;font-size:20px;line-height:1}.trackMM input{accent-color:var(--blue);width:100%;margin:0;cursor:pointer;min-width:0;height:30px}.view canvas{top:116px;height:calc(100% - 216px)}.view{height:clamp(580px,87svh,990px)}.config{gap:16px}.alignK #spaceK{color:var(--blue);font-size:14px;text-decoration:underline;text-underline-offset:3px;margin:9px 0 4px;padding:3px 0}.alignK #placeNote{font-size:13px;line-height:1.35}.view #tip{letter-spacing:-.02em}.editBtns button{white-space:nowrap}#stones button[aria-pressed=true]{box-shadow:0 0 0 4px #fff}
 @media(max-width:1150px){.view canvas{height:calc(100% - 254px)}#editor{justify-content:center;flex-direction:column;gap:8px}}
 @media(max-width:760px){.view{height:clamp(355px,51svh,555px)}#stoneScale{top:34px;width:90%}#mmLine{font-size:13px}.trackMM button{width:30px;height:30px}.trackMM{margin:0}.view canvas{top:83px;height:calc(100% - 181px)}#editor{gap:4px}.view #tip{font-size:11px;line-height:1.1}.view-foot{padding-bottom:6px}.config{gap:17px}.config .opt{white-space:normal}.alignK #spaceK{min-height:36px}}@media(max-height:650px){.view{position:relative;top:0}}#editor{justify-content:center;flex-direction:column;gap:7px;bottom:45px}#stones{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding:4px 3px;scrollbar-width:thin}#stones .chipK{display:flex;align-items:center;gap:0;flex-shrink:0;background:#fff;border-radius:22px;border:1px solid #0002;padding:2px 3px}#stones .chipK:has([aria-pressed=true]){border-color:var(--blue)}#stones .chipK button{border:0;outline-offset:1px;box-shadow:none;width:29px;height:29px}#stones .chipK button[aria-pressed=true]{outline:1px solid var(--blue)}#stones .chipK .deleteK{color:#262626;font:20px/1 Arial;text-shadow:none;padding:0}#stones .deleteK:hover{background:#ffe5dd;color:#a93219}.view canvas{height:calc(100% - 255px)}#editor .editBtns button{padding:7px 17px}#editor #newStone{border:1px solid var(--blue);color:var(--blue)}#editor #newStone.active{color:#fff}#editor #newStone:disabled{opacity:.5}
-@media(max-width:760px){#editor{bottom:29px;gap:0}.view canvas{height:calc(100% - 190px)}#editor .editBtns button{padding:5px 16px}#stones .chipK button{width:26px;height:26px}#stones{gap:4px}#stones .chipK{padding:2px}.view{height:clamp(360px,52svh,540px)}}</style></head>
+@media(max-width:760px){#editor{bottom:29px;gap:0}.view canvas{height:calc(100% - 190px)}#editor .editBtns button{padding:5px 16px}#stones .chipK button{width:26px;height:26px}#stones{gap:4px}#stones .chipK{padding:2px}.view{height:clamp(360px,52svh,540px)}}#ring:focus:not(:focus-visible){outline:none}#ring:focus-visible{outline:2px dashed var(--blue);outline-offset:-4px}</style></head>
 <body>
 <header class="header"><a href="#top" class="logo" aria-label="Krai home">krai<span>.</span></a><nav id="nav" aria-label="Main navigation"><a href="#collection">Collection</a><a href="#studio">Make your ring</a><a href="#about">The studio</a></nav><button id="bag" class="bag" aria-label="Open shopping bag">Bag <span id="bagCount">0</span></button><button id="menu" class="menu" aria-label="Toggle menu" aria-expanded="false">Menu</button></header>
 <main id="top">
@@ -48,7 +48,7 @@ options('forms',forms);options('metals',{silver:'Silver',gold:'Gold',rose:'Rose'
 $('#gems').innerHTML=Object.keys(palette).map(v=>'<button data-value="'+v+'" aria-label="'+names[v]+'" title="'+names[v]+'" class="gem" style="--sw:'+palette[v]+'"></button>').join('');
 $('#gems').onclick=e=>{if(e.target.dataset.value)changeK('gems',e.target.dataset.value)};
 function price(){return ({wave:115,orbit:125,bold:160,ridge:150,dome:170,twist:155})[state.form]+({silver:0,gold:80,rose:65})[state.metal]+15*state.gems.length}
-let onCentre=true,euSize=52;
+let onCentre=true,euSize=52;if(new URLSearchParams(location.search).get('look')==='violet'){tool={gem:'amethyst',cut:'round',set:'claw',mm:6};state.gems=[{...tool,t:1.55,u:0}];selected=0}
 const ratioK=g=>g.cut==='oval'?.65:g.cut==='step'?.77:1;
 const mmText=g=>(g.cut==='round'?'Ø '+g.mm:g.mm+' × '+Number((g.mm*ratioK(g)).toFixed(1)))+' mm';
 function showMM(){
@@ -78,7 +78,7 @@ function commitK(old){if(!ringRenderer.fits()){restoreK(old);refreshConfig();$('
 function changeK(id,v){let old=snapshotK();if(id==='forms'||id==='metals')state[id==='forms'?'form':'metal']=v;else{let key=({gems:'gem',sets:'set',cuts:'cut'})[id];tool[key]=v;if(selected>=0)state.gems[selected][key]=v;else old=snapshotK()}commitK(old)}
 function selectK(i){selected=i;if(i>=0){let {gem,cut,set,mm}=state.gems[i];tool={gem,cut,set,mm}}refreshConfig()}
 function refreshConfig(){showMM();for(const [id,v] of Object.entries({forms:state.form,metals:state.metal,gems:tool.gem,cuts:tool.cut,sets:tool.set}))$$('#'+id+' button').forEach(b=>{let on=b.dataset.value===v;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on))});
-$('#customPrice').textContent=money(price());$('#gemName').textContent=names[tool.gem];$('#setHint').textContent=({rim:'A polished metal rim surrounds the stone.',claw:'Four claws lift the stone above the band.',flush:'The stone sits low, almost level with the metal.'})[tool.set];
+$('#customPrice').textContent=money(price());$('#gemName').textContent=names[tool.gem];$('#setHint').textContent=({rim:'A polished metal rim surrounds the stone.',claw:'Four curved claws hold the stone close to the band.',flush:'The stone sits low, almost level with the metal.'})[tool.set];
 let strip=$('#stones'),scroll=strip.scrollLeft;strip.innerHTML=state.gems.map((g,i)=>'<div class="chipK"><button data-i="'+i+'" style="background:'+palette[g.gem]+'" aria-pressed="'+(i===selected)+'" aria-label="Edit stone '+(i+1)+' · '+names[g.gem]+'" title="'+names[g.gem]+' · '+mmText(g)+'">'+(i+1)+'</button><button class="deleteK" data-del="'+i+'" aria-label="Remove stone '+(i+1)+' · '+names[g.gem]+'" title="Remove '+names[g.gem]+'">×</button></div>').join('')||'Bare band';
 strip.scrollLeft=scroll;let activeChip=strip.querySelector('[aria-pressed=true]')?.parentElement;if(activeChip&&strip.scrollWidth>strip.clientWidth){let rect=activeChip.getBoundingClientRect(),wrap=strip.getBoundingClientRect();if(rect.left<wrap.left)strip.scrollLeft+=rect.left-wrap.left;if(rect.right>wrap.right)strip.scrollLeft+=rect.right-wrap.right}
 $('#newStone').classList.toggle('active',selected<0);$('#newStone').disabled=state.gems.length>=8;$('#undoGem').disabled=!historyK.length;
@@ -157,15 +157,39 @@ function torus(){let arr=[],N=gl?152:88,M=gl?44:24;solid=[];let grid=Array.from(
 let refForm='',innerR=1;
 function radius(g){if(refForm!==state.form){refForm=state.form;innerR=Infinity;for(let i=0;i<180;i++){let p=point(i*TAU/180,Math.PI);innerR=Math.min(innerR,Math.hypot(p[0],p[1]))}}return g.mm*Math.PI*innerR/euSize/(g.set==='claw'?1:g.set==='flush'?.93:.86)}
 function fits(){return state.gems.every((g,i)=>state.gems.slice(0,i).every(o=>Math.hypot(...sub(point(g.t,g.u),point(o.t,o.u)))>(radius(g)+radius(o))*1.12))}
-function jewel(g){let {pos,n,x,y}=surface(g.t,g.u),r=radius(g),ratio=ratioK(g),claw=g.set==='claw',flush=g.set==='flush',depth=Math.min(2.2,r/.14),height=(claw?.084:flush?.006:.041)*depth;
-let local=(a,b,h)=>sum(sum(pos,mul(n,height+(h-height)*depth)),sum(mul(x,a*r),mul(y,b*r*ratio)));
-let shape=g.cut==='step'?[[1,.64],[.72,1],[-.72,1],[-1,.64],[-1,-.64],[-.72,-1],[.72,-1],[1,-.64]]:Array.from({length:16},(_,i)=>[Math.cos(i*TAU/16),Math.sin(i*TAU/16)]);
-let metal=metals[state.metal],arr=[];
+function jewel(g){
+const {pos,n,x,y}=surface(g.t,g.u),r=radius(g),ratio=ratioK(g),claw=g.set==='claw',flush=g.set==='flush',step=g.cut==='step',metal=metals[state.metal];
+const local=(a,b,h)=>sum(pos,sum(mul(n,h*r),sum(mul(x,a*r),mul(y,b*r*ratio))));
+const shape=step?[[1,.64],[.72,1],[-.72,1],[-1,.64],[-1,-.64],[-.72,-1],[.72,-1],[1,-.64]]:Array.from({length:24},(_,i)=>[Math.cos(i*TAU/24),Math.sin(i*TAU/24)]);
+let arr=[];
 function tri(a,b,c){let normal=norm(cross(sub(b,a),sub(c,a)));for(let v of [a,b,c])add(arr,v,normal)}
 function layers(rows,cap){let loops=rows.map(([f,h,shift])=>shape.map(([a,b],i)=>{let j=shape[(i+1)%shape.length];return local((a+(j[0]-a)*(shift||0))*f,(b+(j[1]-b)*(shift||0))*f,h)}));loops.forEach((v,k)=>v.forEach((a,i)=>{let j=(i+1)%v.length;if(k){let last=loops[k-1];tri(last[i],last[j],v[j]);tri(last[i],v[j],a)}if(cap&&k===loops.length-1)tri(a,v[j],local(0,0,rows[k][1]))}))}
-layers([[.72,-.075],[claw?.8:1.04,height-.013],[claw?.73:flush?.98:1.02,height],[claw?.71:flush?.91:.84,height+.009]],true);mesh(arr,metal,1);arr=[];
-let s=claw?1:flush?.93:.86;layers([[s*.6,height-.035],[s,height+.009],[s*.78,height+(flush?.017:.04),g.cut==='step'?0:.5],[s*.52,height+(flush?.022:.064)]],true);mesh(arr,gems[g.gem],0);
-if(claw)for(let i of [1,3,5,7])bead(local(.93*Math.cos(i*Math.PI/4),.93*Math.sin(i*Math.PI/4),height-.012),[.024*depth,.024*depth,.065*depth],n,metal,true)}
+function tube(path,rad,closed){
+ const N=path.length,m=12,verts=path.map((p,i)=>{
+ let tangent=norm(sub(path[i+1]||(closed?path[0]:p),path[i-1]||(closed?path[N-1]:p)));
+ let along=norm(cross(tangent,closed?n:rad.axis)),up=norm(cross(tangent,along));
+ return Array.from({length:m},(_,k)=>{let a=k*TAU/m,dir=sum(mul(along,Math.cos(a)),mul(up,Math.sin(a)));return [sum(p,mul(dir,rad.width(i)*r)),dir]})});
+ for(let i=0;i<(closed?N:N-1);i++)for(let j=0;j<m;j++){let a=verts[i],b=verts[(i+1)%N],k=(j+1)%m;for(let v of [a[j],a[k],b[k],a[j],b[k],b[j]])add(arr,v[0],v[1])}
+}
+const h=claw?.285:flush?.026:.145,s=claw?1:flush?.93:.86;
+if(claw){
+ const wire=Math.min(.112,.067+.006/r);
+ tube(shape.map(([a,b])=>local(a*.779,b*.779,.132)),{width:()=>wire*.6},true);
+ for(let i=0;i<4;i++){
+ let a=(i===0||i===3?1:-1)*(step?.86:Math.SQRT1_2),b=(i<2?1:-1)*(step?.82:Math.SQRT1_2);
+ let side=norm(sum(mul(x,-b*ratio),mul(y,a)));
+ let path=[[.19,-.135],[.32,-.066],[.48,-.013],[.64,.024],[.77,.061],[.89,.1],[.971,.158],[1.008,.223],[1.012,.284],[.99,.336],[.947,.37],[.897,.392],[.865,.401],[.848,.404],[.842,.405]];
+ tube(path.map(([d,z])=>local(d*a,d*b,z)),{axis:side,width:j=>wire*[1.22,1.22,1.16,1.08,1,.96,.93,.9,.89,.86,.82,.75,.58,.34,.018][j]},false)
+ }
+}else{
+ const foot=Math.min(.17,.043/r);
+ layers([[.43,-foot],[.77,-foot*.68],[.93,-.052],[1,-.015],[1.01,h*.58],[1,h],[.966,h+.023],[flush?.908:.84,h+.023],[flush?.899:.838,h-.018]],false)
+}
+mesh(arr,metal,1);arr=[];
+let crown=flush?.088:step?.22:.254;
+layers([[.002,h-(claw?.49:.19)],[s*.55,h-(claw?.255:.117)],[s,h-.028],[s,h],[s*.81,h+crown*.58,step?0:.5],[s*.54,h+crown]],true);
+mesh(arr,gems[g.gem],0)
+}
 let lastBand='';function regenerate(){let reuse=meshes.length&&lastBand===state.form+state.metal;if(gl)meshes.slice(reuse?1:0).forEach(m=>gl.deleteBuffer(m.b));meshes=reuse?[meshes[0]]:[];owner=-1;if(!reuse){torus();lastBand=state.form+state.metal}state.gems.forEach((g,i)=>{owner=i;jewel(g)});draw()}
 function spin(x,y,z){let a=Math.cos(rx),b=Math.sin(rx),c=Math.cos(ry),d=Math.sin(ry),e=Math.cos(rz),f=Math.sin(rz);[y,z]=[y*a-z*b,y*b+z*a];[x,z]=[x*c+z*d,-x*d+z*c];return [x*e-y*f,x*f+y*e,z]}
 let scale=.445;
