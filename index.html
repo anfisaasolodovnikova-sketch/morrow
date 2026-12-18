@@ -57,26 +57,36 @@ $('#whichMM').textContent=(selected<0?'New stone':'Stone '+(selected+1))+' · '+
 $('#howMM').textContent=mmText(tool);$('#stoneMM').value=tool.mm;$('#stoneMM').setAttribute('aria-valuetext',mmText(tool));$('#minusMM').disabled=tool.mm<=1;$('#plusMM').disabled=tool.mm>=6;
 $('#customSize').value=String(euSize);
 for(let [id,on] of [['centreK',onCentre],['freeK',!onCentre]]){let b=$('#'+id);b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on))}
-$('#spaceK').disabled=state.gems.length<2;$('#placeNote').textContent=onCentre?'Stones snap to the middle of the outside edge. Choose Free to move off the line.':'Tap anywhere on the metal. Centre line will align all stones at once.';
+$('#spaceK').disabled=state.gems.length===0;$('#spaceK').textContent=state.gems.length===1?'Centre this stone ↻':'Space evenly around the ring ↻';$('#placeNote').textContent=onCentre?'Stones snap to the middle of the outside edge. Choose Free to move off the line.':'Tap anywhere on the metal. Centre line will align all stones at once.';
 }
 function setMM(n){let old=snapshotK();tool.mm=Math.max(1,Math.min(6,Math.round(n*2)/2));if(selected>=0)state.gems[selected].mm=tool.mm;commitK(old)}
 $('#minusMM').onclick=()=>setMM(tool.mm-.5);$('#plusMM').onclick=()=>setMM(tool.mm+.5);
 let rangeOld=null;
-$('#stoneMM').oninput=e=>{if(!rangeOld)rangeOld=snapshotK();let prev=snapshotK();tool.mm=+e.target.value;if(selected>=0)state.gems[selected].mm=tool.mm;
-if(!ringRenderer.fits()){restoreK(prev);$('#tip').textContent='Too close. Move the next stone first.';return}
+$('#stoneMM').oninput=e=>{if(!rangeOld)rangeOld=snapshotK();let prev=snapshotK();restoreK(rangeOld);tool.mm=+e.target.value;if(selected>=0)state.gems[selected].mm=tool.mm;
+if(!ringRenderer.makeRoom()){restoreK(prev);showMM();$('#tip').textContent='Too little space. Reduce another stone first.';return}
 $('#howMM').textContent=mmText(tool);$('#stoneMM').setAttribute('aria-valuetext',mmText(tool));ringRenderer.regenerate()};
 function endRange(){if(!rangeOld)return;let was=rangeOld;rangeOld=null;commitK(was)}
 $('#stoneMM').onchange=endRange;$('#stoneMM').onblur=endRange;$('#stoneMM').onpointercancel=endRange;
-$('#centreK').onclick=()=>{let old=snapshotK();onCentre=true;state.gems.forEach(g=>g.u=0);commitK(old)};
-$('#freeK').onclick=()=>{let old=snapshotK();onCentre=false;commitK(old)};
-$('#spaceK').onclick=()=>{let old=snapshotK(),a=state.gems[Math.max(0,selected)].t,tau=Math.PI*2;onCentre=true;let sorted=[...state.gems].sort((g,h)=>((g.t-a+tau)%tau)-((h.t-a+tau)%tau));sorted.forEach((g,i)=>{g.t=(a+tau*i/sorted.length)%tau;g.u=0});commitK(old)};
+$('#centreK').onclick=()=>{let old=snapshotK();onCentre=true;state.gems.forEach(g=>g.u=0);if(commitK(old))$('#tip').textContent='Centred · Drag stones along the band'};
+$('#freeK').onclick=()=>{let old=snapshotK();onCentre=false;commitK(old);$('#tip').textContent='Free placement · Drag anywhere on the metal'};
+$('#spaceK').onclick=()=>{let old=snapshotK();if(state.gems.length===1){onCentre=true;state.gems[0].u=0;state.gems[0].t=Math.PI/2;commitK(old);ringRenderer.focusStone(0);$('#tip').textContent='Centred on the band';return}let a=state.gems[Math.max(0,selected)].t,tau=Math.PI*2;onCentre=true;let sorted=[...state.gems].sort((g,h)=>((g.t-a+tau)%tau)-((h.t-a+tau)%tau));sorted.forEach((g,i)=>{g.t=(a+tau*i/sorted.length)%tau;g.u=0});if(commitK(old,false))$('#tip').textContent='Even spacing · '+state.gems.length+' stones'};
 function useEU(v){let old=snapshotK();euSize=Number(v);commitK(old)}
 $('#customSize').onchange=e=>useEU(e.target.value);
 
 function snapshotK(){return JSON.stringify({state,selected,tool,onCentre,euSize})}
 function restoreK(s){const o=JSON.parse(s);Object.assign(state,o.state);selected=o.selected;tool=o.tool;euSize=o.euSize;onCentre=o.onCentre}
-function commitK(old){if(!ringRenderer.fits()){restoreK(old);refreshConfig();$('#tip').textContent='Stones overlap. Move one or reduce its size.';return}if(old!==snapshotK()){historyK.push(old);if(historyK.length>40)historyK.shift()}refreshConfig()}
-function changeK(id,v){let old=snapshotK();if(id==='forms'||id==='metals')state[id==='forms'?'form':'metal']=v;else{let key=({gems:'gem',sets:'set',cuts:'cut'})[id];tool[key]=v;if(selected>=0)state.gems[selected][key]=v;else old=snapshotK()}commitK(old)}
+function commitK(old,reflow=true){
+ let shifted=false;
+ if(!ringRenderer.fits()){
+ if(!reflow||!ringRenderer.makeRoom()){
+ restoreK(old);refreshConfig();$('#tip').textContent=reflow?'Too little space. Reduce a stone size first.':'Too close. Tap a wider gap.';return false
+ }
+ shifted=true
+ }
+ if(old!==snapshotK()){historyK.push(old);if(historyK.length>40)historyK.shift()}
+ refreshConfig();if(shifted)$('#tip').textContent='Spacing adjusted · Undo to restore';return true
+}
+function changeK(id,v){let old=snapshotK();if(id==='forms'||id==='metals')state[id==='forms'?'form':'metal']=v;else{let key=({gems:'gem',sets:'set',cuts:'cut'})[id];tool[key]=v;if(selected>=0)state.gems[selected][key]=v;else old=snapshotK()}if(commitK(old)&&selected<0&&['gems','sets','cuts'].includes(id))$('#tip').textContent='Choose Add stone to place it on the ring'}
 function selectK(i){selected=i;if(i>=0){let {gem,cut,set,mm}=state.gems[i];tool={gem,cut,set,mm}}refreshConfig()}
 function refreshConfig(){showMM();for(const [id,v] of Object.entries({forms:state.form,metals:state.metal,gems:tool.gem,cuts:tool.cut,sets:tool.set}))$$('#'+id+' button').forEach(b=>{let on=b.dataset.value===v;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on))});
 $('#customPrice').textContent=money(price());$('#gemName').textContent=names[tool.gem];$('#atlasOpen').style.setProperty('--stone',palette[tool.gem]);$('#setHint').textContent=({rim:'A polished metal rim surrounds the stone.',claw:'Four curved claws hold the stone close to the band.',flush:'The stone sits low, almost level with the metal.'})[tool.set];
@@ -96,7 +106,11 @@ function autoStone(){
  g.t=(seed+(i%2?1:-1)*Math.ceil(i/2)*gap+Math.PI*2)%(Math.PI*2);
  if(ringRenderer.fits()){ok=true;break}
  }
- if(!ok){restoreK(old);$('#tip').textContent='No room at this size. Try a smaller stone or even spacing.';return}
+ if(!ok){
+ let points=state.gems.slice(0,-1).map(a=>a.t).sort((a,b)=>a-b),largest=0;
+ points.forEach((t,i)=>{let diff=(points[i+1]??points[0]+2*Math.PI)-t;if(diff>largest){largest=diff;g.t=(t+diff/2)%(Math.PI*2)}});
+ if(!ringRenderer.makeRoom(state.gems.length-1)){restoreK(old);refreshConfig();$('#tip').textContent='Not enough room. Try a smaller stone.';return}
+}
  selected=state.gems.length-1;commitK(old);ringRenderer.focusStone(selected);
  $('#tip').textContent='Stone '+(selected+1)+' added · Drag it or tap the band to move it.'
 }
@@ -173,6 +187,28 @@ let refForm='',innerR=1;
 function radius(g){if(refForm!==state.form){refForm=state.form;innerR=Infinity;for(let i=0;i<180;i++){let p=point(i*TAU/180,Math.PI);innerR=Math.min(innerR,Math.hypot(p[0],p[1]))}}return g.mm*Math.PI*innerR/euSize/(g.set==='claw'?1:g.set==='flush'?.93:.86)}
 function fits(){return state.gems.every((g,i)=>state.gems.slice(0,i).every(o=>Math.hypot(...sub(point(g.t,g.u),point(o.t,o.u)))>(radius(g)+radius(o))*1.12))}
 const dotK=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function makeRoom(anchor=selected){
+ const a=state.gems,base=a.map(g=>g.t),dist=(g,h)=>Math.hypot(...sub(point(g.t,g.u),point(h.t,h.u)));
+ const restore=()=>a.forEach((g,i)=>g.t=base[i]);
+ if(fits())return true;
+ for(let pass=0;pass<110;pass++){
+ let changed=false;
+ for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){
+ const g=a[i],h=a[j],want=(radius(g)+radius(h))*1.12,d=dist(g,h);
+ if(d>want)continue;
+ const dir=Math.sin(h.t-g.t)>=0?1:-1;
+ const step=dir*Math.min(.11,(want-d+.0015)*.8);
+ const w=i===anchor?.03:j===anchor?.97:.5;
+ g.t-=step*w;h.t+=step*(1-w);changed=true
+ }
+ if(!changed){
+ a.forEach(g=>g.t=(g.t%TAU+TAU)%TAU);
+ if(fits())return true;
+ break
+ }
+ }
+ restore();return false
+}
 function mountFrame(g){
  const {t,u}=g,frame=surface(t,u);
  if(state.form==='ridge'||state.form==='twist'){
@@ -267,7 +303,7 @@ function paint(){
 function pick(px,py,bandOnly=false){let box=canvas.getBoundingClientRect(),x=(px-box.left)*canvas.width/box.width,y=(py-box.top)*canvas.height/box.height,hit=null,depth=-Infinity;
 for(let m of meshes){if(bandOnly&&m.owner>=0)continue;let a=m.arr,tag=[rx,ry,rz,canvas.width,canvas.height].join();if(m.tag!==tag){m.tag=tag;m.xy=[];for(let k=0;k<a.length;k+=6)m.xy.push(project(a.slice(k,k+3)))}for(let i=0;i<a.length;i+=18){let ix=i/6,A=m.xy[ix],B=m.xy[ix+1],C=m.xy[ix+2];if(x<Math.min(A[0],B[0],C[0])||x>Math.max(A[0],B[0],C[0])||y<Math.min(A[1],B[1],C[1])||y>Math.max(A[1],B[1],C[1]))continue;let dx=B[0]-A[0],dy=B[1]-A[1],ex=C[0]-A[0],ey=C[1]-A[1],det=dx*ey-dy*ex;if(Math.abs(det)<.00001)continue;let u=((x-A[0])*ey-(y-A[1])*ex)/det,v=((y-A[1])*dx-(x-A[0])*dy)/det;if(u<0||v<0||u+v>1)continue;let z=A[2]*(1-u-v)+B[2]*u+C[2]*v;if(z<=depth)continue;depth=z;hit={id:m.owner};if(m.owner<0){let [t0,u0]=solid[Math.floor(i/36)],first=i%36===0;hit.t=(t0+(first?u+v:u))*TAU/(gl?152:88);hit.u=(u0+(first?v:u+v))*TAU/(gl?72:40)}}}return hit}
  function draw(){const dpr=Math.min(devicePixelRatio||1,2);const w=Math.round(canvas.clientWidth*dpr),h=Math.round(canvas.clientHeight*dpr);if(!w||!h)return;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}if(!gl){paint();return}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3f(uRot,rx,ry,rz);let ratio=w/h,s=scale;gl.uniform2f(uScale,s/Math.max(1,ratio),s*Math.min(1,ratio));meshes.forEach(m=>{gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,24,12);gl.uniform3fv(uBase,m.color);gl.uniform1f(uMetal,m.metal);gl.drawArrays(gl.TRIANGLES,0,m.count)})}
-function placeK(hit){if(!hit){$('#tip').textContent='Tap directly on the metal.';return}if(hit.id>=0){selectK(hit.id);return}let old=snapshotK();if(selected<0&&state.gems.length>=8){$('#tip').textContent='Eight stones maximum. Select one to edit.';return}let g={...tool,t:hit.t,u:onCentre?0:hit.u};if(selected<0){state.gems.push(g);selected=state.gems.length-1}else state.gems[selected]=g;commitK(old)}
+function placeK(hit){if(!hit){$('#tip').textContent='Tap directly on the metal.';return}if(hit.id>=0){selectK(hit.id);return}let old=snapshotK();if(selected<0&&state.gems.length>=8){$('#tip').textContent='Eight stones maximum. Select one to edit.';return}let g={...tool,t:hit.t,u:onCentre?0:hit.u};if(selected<0){state.gems.push(g);selected=state.gems.length-1}else state.gems[selected]=g;commitK(old,false)}
 const stoneLabel=$('#stoneLabel');
 let hideTimer=0,frameLabel=0;
 function hideLabel(){clearTimeout(hideTimer);cancelAnimationFrame(frameLabel);stoneLabel.hidden=true}
@@ -318,13 +354,13 @@ canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return
 if(drag.hit?.id>=0){if(!drag.moved){selectK(drag.hit.id);drag.old=snapshotK()}drag.moved=true;let h=pick(e.clientX,e.clientY,true);if(h){let prev=state.gems[selected];state.gems[selected]={...tool,t:h.t,u:onCentre?0:h.u};if(!fits())state.gems[selected]=prev;else regenerate()}return}
 drag.moved=true;ry+=dx*.009;rx+=dy*.009;drag.x=e.clientX;drag.y=e.clientY;draw()});
 canvas.addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId)return;let d=drag;drag=null;if(!d.moved){placeK(d.hit);let g=state.gems[d.hit?.id];if(g)showLabel(g.gem,mmText(g),e.clientX,e.clientY,true)}else if(d.old)commitK(d.old)});
-canvas.onpointercancel=()=>{if(drag?.old){restoreK(drag.old);refreshConfig()}drag=null};
+canvas.onlostpointercapture=canvas.onpointercancel=()=>{if(drag?.old){restoreK(drag.old);refreshConfig()}drag=null};
 canvas.tabIndex=0;canvas.setAttribute('aria-label','Drag to rotate. Tap metal to place, or drag a stone. Arrow keys rotate. Enter sets a stone on the nearest outer edge.');
 canvas.onkeydown=e=>{if(e.key==='Enter'){let best={z:-Infinity};for(let j=0;j<90;j++){let t=j*TAU/90,z=spin(...point(t,.65))[2];if(z>best.z)best={id:-1,t,u:.65,z}}placeK(best);return}if(e.key.startsWith('Arrow')){e.preventDefault();ry+=(e.key==='ArrowLeft'?-.13:e.key==='ArrowRight'?.13:0);rx+=(e.key==='ArrowUp'?-.13:e.key==='ArrowDown'?.13:0);draw()}};
 $('#resetView').onclick=()=>{rx=1.03;ry=-.20;rz=-.14;draw()};
 function focusStone(i){let n=mountFrame(state.gems[i]).n;rx=Math.atan2(n[1],n[2]);ry=-Math.atan2(n[0],Math.hypot(n[1],n[2]));draw()}
 function thumb(){draw();let c=document.createElement('canvas');c.width=c.height=160;let s=Math.min(canvas.width,canvas.height);c.getContext('2d').drawImage(canvas,(canvas.width-s)/2,(canvas.height-s)/2,s,s,0,0,160,160);return c.toDataURL('image/webp',.81)}
-new ResizeObserver(draw).observe(canvas);return {regenerate,fits,focusStone,thumb}
+new ResizeObserver(draw).observe(canvas);return {regenerate,fits,makeRoom,focusStone,thumb}
 })();
 refreshConfig();
 </script></body></html>
