@@ -9,14 +9,14 @@
 @media(max-width:760px){.builder{display:block}.config{border:0;min-height:auto}.view{width:100%;aspect-ratio:auto;min-height:0;height:clamp(310px,46svh,490px);top:62px;z-index:4;border-bottom:1px solid var(--line)}.view canvas{top:26px;height:calc(100% - 121px);width:100%}.view-head{padding:9px 10px;font-size:10px}.view-foot{bottom:0;padding:3px 4px 7px;font-size:11px}#editor{bottom:29px;left:0;right:0;gap:5px;flex-direction:column}.editBtns button{font-size:12px;padding:6px 12px}#stones button{width:26px;height:26px;border-width:2px}.config .opt{font-size:12px}.config .gem{width:34px;height:34px}.config .gemrow{justify-content:space-between;gap:4px}#atlas,#sizeDialog{padding:20px}.config{position:relative}.config .optionrow{gap:4px}.config .opt svg{width:17px}.config-title h3{font-size:30px}#sizeGuide{font-size:13px;gap:6px}.view #resetView{font-size:11px}}@media(max-height:570px){.view{position:relative;top:0}}#stoneScale{position:absolute;top:51px;left:50%;transform:translateX(-50%);width:min(87%,380px);z-index:2}#mmLine,.trackMM{display:flex;align-items:center;justify-content:space-between;gap:12px}#mmLine{font-size:14px;letter-spacing:-.02em}#howMM{font-weight:bold;font-variant-numeric:tabular-nums;color:var(--blue)}.trackMM{margin-top:4px}.trackMM button{width:34px;height:34px;flex-shrink:0;background:#ffffffa8;border:1px solid #0002;border-radius:50%;font-size:20px;line-height:1}.trackMM input{accent-color:var(--blue);width:100%;margin:0;cursor:pointer;min-width:0;height:30px}.view canvas{top:116px;height:calc(100% - 216px)}.view{height:clamp(580px,87svh,990px)}.config{gap:16px}.alignK #spaceK{color:var(--blue);font-size:14px;text-decoration:underline;text-underline-offset:3px;margin:9px 0 4px;padding:3px 0}.alignK #placeNote{font-size:13px;line-height:1.35}.view #tip{letter-spacing:-.02em}.editBtns button{white-space:nowrap}#stones button[aria-pressed=true]{box-shadow:0 0 0 4px #fff}
 @media(max-width:1150px){.view canvas{height:calc(100% - 254px)}#editor{justify-content:center;flex-direction:column;gap:8px}}
 @media(max-width:760px){.view{height:clamp(355px,51svh,555px)}#stoneScale{top:34px;width:90%}#mmLine{font-size:13px}.trackMM button{width:30px;height:30px}.trackMM{margin:0}.view canvas{top:83px;height:calc(100% - 181px)}#editor{gap:4px}.view #tip{font-size:11px;line-height:1.1}.view-foot{padding-bottom:6px}.config{gap:17px}.config .opt{white-space:normal}.alignK #spaceK{min-height:36px}}@media(max-height:650px){.view{position:relative;top:0}}#editor{justify-content:center;flex-direction:column;gap:7px;bottom:45px}#stones{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding:4px 3px;scrollbar-width:thin}#stones .chipK{display:flex;align-items:center;gap:0;flex-shrink:0;background:#fff;border-radius:22px;border:1px solid #0002;padding:2px 3px}#stones .chipK:has([aria-pressed=true]){border-color:var(--blue)}#stones .chipK button{border:0;outline-offset:1px;box-shadow:none;width:29px;height:29px}#stones .chipK button[aria-pressed=true]{outline:1px solid var(--blue)}#stones .chipK .deleteK{color:#262626;font:20px/1 Arial;text-shadow:none;padding:0}#stones .deleteK:hover{background:#ffe5dd;color:#a93219}.view canvas{height:calc(100% - 255px)}#editor .editBtns button{padding:7px 17px}#editor #newStone{border:1px solid var(--blue);color:var(--blue)}#editor #newStone.active{color:#fff}#editor #newStone:disabled{opacity:.5}
-@media(max-width:760px){#editor{bottom:29px;gap:0}.view canvas{height:calc(100% - 190px)}#editor .editBtns button{padding:5px 16px}#stones .chipK button{width:26px;height:26px}#stones{gap:4px}#stones .chipK{padding:2px}.view{height:clamp(360px,52svh,540px)}}#ring:focus:not(:focus-visible){outline:none}#ring:focus-visible{outline:2px dashed var(--blue);outline-offset:-4px}</style></head>
+@media(max-width:760px){#editor{bottom:29px;gap:0}.view canvas{height:calc(100% - 190px)}#editor .editBtns button{padding:5px 16px}#stones .chipK button{width:26px;height:26px}#stones{gap:4px}#stones .chipK{padding:2px}.view{height:clamp(360px,52svh,540px)}}#ring:focus:not(:focus-visible){outline:none}#ring:focus-visible{outline:2px dashed var(--blue);outline-offset:-4px}#atlasOpen{float:none;display:flex;align-items:center;text-align:left;width:100%;margin-top:13px;border:1px solid #263bf138;border-radius:12px;padding:8px 14px 8px 9px;gap:12px;color:var(--blue);background:#edeffc;font-weight:700;font-size:17px;letter-spacing:-.04em;transition:background .25s,border-color .25s}#atlasOpen small{display:block;color:#434662;font-size:12px;font-weight:400;letter-spacing:0}#atlasOpen .facetK{transform-origin:31px 24px;transition:transform .38s}#atlasOpen .arrK{margin-left:auto;font-size:22px;font-weight:400;transition:transform .3s}#atlasOpen:hover,#atlasOpen:focus-visible{background:#e2e6ff;border-color:var(--blue)}#atlasOpen:hover .facetK{transform:rotate(24deg)}#atlasOpen:hover .arrK{transform:translate(2px,-2px)}#editor #newStone:not(:disabled){background:var(--blue);color:white}#editor #newStone:not(:disabled):hover{background:#1527b2}#editor #newStone:disabled{opacity:.68}</style></head>
 <body>
 <header class="header"><a href="#top" class="logo" aria-label="Krai home">krai<span>.</span></a><nav id="nav" aria-label="Main navigation"><a href="#collection">Collection</a><a href="#studio">Make your ring</a><a href="#about">The studio</a></nav><button id="bag" class="bag" aria-label="Open shopping bag">Bag <span id="bagCount">0</span></button><button id="menu" class="menu" aria-label="Toggle menu" aria-expanded="false">Menu</button></header>
 <main id="top">
 <section class="hero"><div class="hero-copy"><div class="hero-top"><span>Independent jewellery concept</span><span class="star" aria-hidden="true">✳</span></div><div class="hero-main"><h1>Jewellery<br>with an<br><em>edge.</em></h1><p>Metal, stone and a little inconsistency.<br>Objects made to be yours, not anyone else's.</p><a class="action dark" href="#collection">Explore collection <span>↗</span></a></div><div class="hero-bottom"><span>Barcelona · Kyiv</span><a href="#studio">Make it yours ↓</a></div></div><div class="hero-img photo shot0" role="img" aria-label="A sculptural silver ring worn on a hand"><div class="photo-caption"><span>KRAI / Form study</span><span>Silver and stones</span></div></div></section>
 <section class="collection section" id="collection"><div class="section-top"><div><p class="eyebrow">01 / THE COLLECTION</p><h2>Wear what<br>feels like you.</h2></div><p class="sidecopy">Small objects with a point of view. Organic shapes, considered details and natural variations.</p></div><div class="filterrow" role="group" aria-label="Filter products"><button class="filter active" data-filter="all">All pieces</button><button class="filter" data-filter="stones">With stones</button><button class="filter" data-filter="silver">Silver</button><button class="filter" data-filter="gold">Gold</button><span id="resultCount" aria-live="polite">3 pieces</span></div><div id="products" class="products"></div></section>
-<section class="studio section" id="studio"><div class="section-top"><div><p class="eyebrow">02 / BESPOKE</p><h2>Not quite<br>like any other.</h2></div><p class="sidecopy">Select a number to edit a stone, or × to remove it. Choose Add stone, then tap the band. Drag the metal to rotate your ring.</p></div><div class="builder"><div class="view"><div class="view-head"><span>YOUR RING / LIVE PREVIEW</span><button id="resetView" class="reset">Reset view ↺</button></div><div id="stoneScale"><div id="mmLine"><label for="stoneMM" id="whichMM">New stone</label><output id="howMM" for="stoneMM"></output></div><div class="trackMM"><button id="minusMM" aria-label="Decrease stone size">−</button><input id="stoneMM" aria-label="Stone size in millimetres" type="range" min="1" max="6" step="0.5" value="3"><button id="plusMM" aria-label="Increase stone size">+</button></div></div><canvas id="ring" width="800" height="740" aria-label="Interactive three-dimensional ring preview. Drag to rotate."></canvas><div id="editor"><div id="stones"></div><div class="editBtns"><button id="newStone">+ Add stone</button><button id="undoGem">↶ Undo</button></div></div><div class="view-foot"><span id="tip" aria-live="polite"></span></div></div><div class="config"><div class="config-title"><div><p class="eyebrow">KRAI CUSTOM</p><h3>Make it yours</h3></div><span class="price" id="customPrice">€145</span></div><fieldset><legend>01 / Band</legend><div class="optionrow" id="forms"></div></fieldset><fieldset><legend>02 / Metal</legend><div class="optionrow" id="metals"></div></fieldset>
-<fieldset><legend>03 / <span id="gemName"></span><button id="atlasOpen">Stone atlas ↗</button></legend><div id="gems" class="gemrow"></div></fieldset>
+<section class="studio section" id="studio"><div class="section-top"><div><p class="eyebrow">02 / BESPOKE</p><h2>Not quite<br>like any other.</h2></div><p class="sidecopy">Select a number to edit a stone, or × to remove it. Add stone places a new gem. Tap the band to move it. Drag the metal to rotate your ring.</p></div><div class="builder"><div class="view"><div class="view-head"><span>YOUR RING / LIVE PREVIEW</span><button id="resetView" class="reset">Reset view ↺</button></div><div id="stoneScale"><div id="mmLine"><label for="stoneMM" id="whichMM">New stone</label><output id="howMM" for="stoneMM"></output></div><div class="trackMM"><button id="minusMM" aria-label="Decrease stone size">−</button><input id="stoneMM" aria-label="Stone size in millimetres" type="range" min="1" max="6" step="0.5" value="3"><button id="plusMM" aria-label="Increase stone size">+</button></div></div><canvas id="ring" width="800" height="740" aria-label="Interactive three-dimensional ring preview. Drag to rotate."></canvas><div id="editor"><div id="stones"></div><div class="editBtns"><button id="newStone">+ Add stone</button><button id="undoGem">↶ Undo</button></div></div><div class="view-foot"><span id="tip" aria-live="polite"></span></div></div><div class="config"><div class="config-title"><div><p class="eyebrow">KRAI CUSTOM</p><h3>Make it yours</h3></div><span class="price" id="customPrice">€145</span></div><fieldset><legend>01 / Band</legend><div class="optionrow" id="forms"></div></fieldset><fieldset><legend>02 / Metal</legend><div class="optionrow" id="metals"></div></fieldset>
+<fieldset><legend>03 / <span id="gemName"></span></legend><div id="gems" class="gemrow"></div><button id="atlasOpen" aria-label="Stone atlas"><svg viewBox="0 0 64 48" width="57" height="44" fill="none" aria-hidden="true"><ellipse cx="31" cy="24" rx="29" ry="12" transform="rotate(-25 31 24)" stroke="currentColor" stroke-width=".9"/><circle cx="55" cy="10" r="2" fill="currentColor"/><g class="facetK" fill="var(--stone)" stroke="white" stroke-width=".65"><path d="M22 7H40L48 16V32L40 41H22L14 32V16Z"/><path d="M24 13H38L42 18V30L38 35H24L20 30V18Z" fill="#ffffff38"/><path d="M14 16L20 18 24 13 22 7ZM40 7L38 13 42 18 48 16ZM22 41L24 35 20 30 14 32ZM40 41L38 35 42 30 48 32Z" fill="#fff6"/><path d="M24 13L38 35H24L20 30V18Z" fill="#0002" stroke="none"/></g></svg><span>Stone Atlas<small>Properties &amp; origins</small></span><span class="arrK">↗</span></button></fieldset>
 <fieldset><legend>04 / Cut</legend><div id="cuts" class="optionrow"></div></fieldset><fieldset><legend>05 / Setting</legend><div id="sets" class="optionrow"></div><p id="setHint"></p></fieldset>
 <fieldset class="alignK"><legend>06 / Placement</legend><div class="optionrow"><button id="centreK" class="opt">Centre line</button><button id="freeK" class="opt">Free placement</button></div><button id="spaceK">Space evenly around the ring ↻</button><p id="placeNote"></p></fieldset><fieldset><legend>07 / Ring size · EU</legend><div class="size-row"><select id="customSize" aria-label="Custom ring size"></select><button id="sizeGuide"><svg width="23" height="14" viewBox="0 0 23 14" fill="none" stroke="currentColor"><rect x="1" y="1" width="21" height="12" rx="1"/><path d="M5 1v6m4-6v3m5-3v6m4-6v3"/></svg>Find my size</button></div></fieldset><button class="action dark full" id="addCustom">Add your creation <span>↗</span></button><p class="fine">Made-to-order concept. No real payment is collected.</p></div></div></section>
 <section class="about" id="about"><div class="about-photo photo shot0" role="img" aria-label="Detail of handmade silver jewellery"></div><div class="about-copy"><p class="eyebrow">03 / THE STUDIO</p><div><h2>Perfectly<br><em>imperfect.</em></h2><p>KRAI is a fictional independent jewellery studio exploring the space between sculpture and the everyday. We believe personality lives in irregularity, and the most personal things are rarely flawless.</p><a class="action" href="#studio">Create your own <span>↗</span></a></div><div class="about-bottom"><span>Objects of attachment</span><span>Concept &amp; design by Anfisa Solodovnikova</span></div></div></section>
@@ -51,6 +51,7 @@ function price(){return ({wave:115,orbit:125,bold:160,ridge:150,dome:170,twist:1
 let onCentre=true,euSize=52;if(new URLSearchParams(location.search).get('look')==='violet'){tool={gem:'amethyst',cut:'round',set:'claw',mm:6};state.gems=[{...tool,t:1.55,u:0}];selected=0}
 const ratioK=g=>g.cut==='oval'?.65:g.cut==='step'?.77:1;
 const mmText=g=>(g.cut==='round'?'Ø '+g.mm:g.mm+' × '+Number((g.mm*ratioK(g)).toFixed(1)))+' mm';
+if(new URLSearchParams(location.search).get('look')==='ridge'){state.form='ridge';tool={gem:'amethyst',cut:'round',set:'flush',mm:6};state.gems=[{...tool,t:1.55,u:0}];selected=0}
 function showMM(){
 $('#whichMM').textContent=(selected<0?'New stone':'Stone '+(selected+1))+' · '+names[tool.gem];
 $('#howMM').textContent=mmText(tool);$('#stoneMM').value=tool.mm;$('#stoneMM').setAttribute('aria-valuetext',mmText(tool));$('#minusMM').disabled=tool.mm<=1;$('#plusMM').disabled=tool.mm>=6;
@@ -78,14 +79,28 @@ function commitK(old){if(!ringRenderer.fits()){restoreK(old);refreshConfig();$('
 function changeK(id,v){let old=snapshotK();if(id==='forms'||id==='metals')state[id==='forms'?'form':'metal']=v;else{let key=({gems:'gem',sets:'set',cuts:'cut'})[id];tool[key]=v;if(selected>=0)state.gems[selected][key]=v;else old=snapshotK()}commitK(old)}
 function selectK(i){selected=i;if(i>=0){let {gem,cut,set,mm}=state.gems[i];tool={gem,cut,set,mm}}refreshConfig()}
 function refreshConfig(){showMM();for(const [id,v] of Object.entries({forms:state.form,metals:state.metal,gems:tool.gem,cuts:tool.cut,sets:tool.set}))$$('#'+id+' button').forEach(b=>{let on=b.dataset.value===v;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on))});
-$('#customPrice').textContent=money(price());$('#gemName').textContent=names[tool.gem];$('#setHint').textContent=({rim:'A polished metal rim surrounds the stone.',claw:'Four curved claws hold the stone close to the band.',flush:'The stone sits low, almost level with the metal.'})[tool.set];
+$('#customPrice').textContent=money(price());$('#gemName').textContent=names[tool.gem];$('#atlasOpen').style.setProperty('--stone',palette[tool.gem]);$('#setHint').textContent=({rim:'A polished metal rim surrounds the stone.',claw:'Four curved claws hold the stone close to the band.',flush:'The stone sits low, almost level with the metal.'})[tool.set];
 let strip=$('#stones'),scroll=strip.scrollLeft;strip.innerHTML=state.gems.map((g,i)=>'<div class="chipK"><button data-i="'+i+'" style="background:'+palette[g.gem]+'" aria-pressed="'+(i===selected)+'" aria-label="Edit stone '+(i+1)+' · '+names[g.gem]+'" title="'+names[g.gem]+' · '+mmText(g)+'">'+(i+1)+'</button><button class="deleteK" data-del="'+i+'" aria-label="Remove stone '+(i+1)+' · '+names[g.gem]+'" title="Remove '+names[g.gem]+'">×</button></div>').join('')||'Bare band';
 strip.scrollLeft=scroll;let activeChip=strip.querySelector('[aria-pressed=true]')?.parentElement;if(activeChip&&strip.scrollWidth>strip.clientWidth){let rect=activeChip.getBoundingClientRect(),wrap=strip.getBoundingClientRect();if(rect.left<wrap.left)strip.scrollLeft+=rect.left-wrap.left;if(rect.right>wrap.right)strip.scrollLeft+=rect.right-wrap.right}
-$('#newStone').classList.toggle('active',selected<0);$('#newStone').disabled=state.gems.length>=8;$('#undoGem').disabled=!historyK.length;
+$('#newStone').classList.toggle('active',selected<0);$('#newStone').disabled=state.gems.length>=8;$('#newStone').textContent=state.gems.length>=8?'8 / 8 stones':'+ Add stone';$('#undoGem').disabled=!historyK.length;
 $('#tip').textContent=selected<0?'Tap the band to set a stone · Drag to rotate':'Editing '+(selected+1)+' · Drag to move · × removes a stone';ringRenderer.regenerate()}
 function removeK(i){let old=snapshotK();state.gems.splice(i,1);if(selected===i)selected=state.gems.length?Math.min(i,state.gems.length-1):-1;else if(selected>i)selected--;if(selected>=0){let {gem,cut,set,mm}=state.gems[selected];tool={gem,cut,set,mm}}commitK(old)}
 $('#stones').onclick=e=>{if(e.target.dataset.del!=null)return removeK(+e.target.dataset.del);if(e.target.dataset.i!=null){selectK(+e.target.dataset.i);ringRenderer.focusStone(selected)}};
-$('#newStone').onclick=()=>selectK(-1);
+function autoStone(){
+ if(state.gems.length>=8)return;
+ const old=snapshotK(),gap=2*Math.PI/144;
+ const seed=selected<0?Math.PI/2:state.gems[selected].t;
+ let g={...tool,t:seed,u:0},ok=false;
+ state.gems.push(g);
+ for(let i=0;i<=144;i++){
+ g.t=(seed+(i%2?1:-1)*Math.ceil(i/2)*gap+Math.PI*2)%(Math.PI*2);
+ if(ringRenderer.fits()){ok=true;break}
+ }
+ if(!ok){restoreK(old);$('#tip').textContent='No room at this size. Try a smaller stone or even spacing.';return}
+ selected=state.gems.length-1;commitK(old);ringRenderer.focusStone(selected);
+ $('#tip').textContent='Stone '+(selected+1)+' added · Drag it or tap the band to move it.'
+}
+$('#newStone').onclick=autoStone;
 $('#undoGem').onclick=()=>{if(historyK.length){restoreK(historyK.pop());refreshConfig()}};
 $('#addCustom').onclick=()=>{const size=$('#customSize').value,detail=names[state.form]+' · '+names[state.metal]+' · EU '+size+' · '+(state.gems.map(g=>names[g.gem]+' '+mmText(g)+' / '+cuts[g.cut]+' / '+sets[g.set]).join(', ')||'No stones');addItem({key:'custom:'+JSON.stringify([state,size]),id:'custom',name:'Your KRAI ring',price:price(),detail,thumb:ringRenderer.thumb()});openCart()};
 let sizeList=Array.from({length:15},(_,i)=>48+i);
@@ -153,12 +168,44 @@ case 'dome':let k=Math.pow((1+b)/2,6);h=.145+.21*k;w=.16+.36*k;r+=.15*k;break;
 case 'twist':let q=.2+.045*Math.cos(2*u-7*t);h=w=q;z=.065*Math.sin(t*5);break}
 return [(r+h*c)*a,(r+h*c)*b,z+w*d]}
 function surface(t,u){let pos=point(t,u),x=norm(sub(point(t+.001,u),point(t-.001,u))),n=norm(cross(x,sub(point(t,u+.001),point(t,u-.001))));return {pos,n,x,y:norm(cross(n,x))}}
-function torus(){let arr=[],N=gl?152:88,M=gl?44:24;solid=[];let grid=Array.from({length:N+1},(_,i)=>Array.from({length:M+1},(_,j)=>surface(i*TAU/N,j*TAU/M)));for(let i=0;i<N;i++)for(let j=0;j<M;j++){let v=[grid[i][j],grid[i+1][j],grid[i+1][j+1],grid[i][j+1]];for(let a of [0,1,2,0,2,3])add(arr,v[a].pos,v[a].n);solid.push([i,j])}mesh(arr,metals[state.metal],1)}
+function torus(){let arr=[],N=gl?152:88,M=gl?72:40;solid=[];let grid=Array.from({length:N+1},(_,i)=>Array.from({length:M+1},(_,j)=>surface(i*TAU/N,j*TAU/M)));for(let i=0;i<N;i++)for(let j=0;j<M;j++){let v=[grid[i][j],grid[i+1][j],grid[i+1][j+1],grid[i][j+1]];for(let a of [0,1,2,0,2,3])add(arr,v[a].pos,v[a].n);solid.push([i,j])}mesh(arr,metals[state.metal],1)}
 let refForm='',innerR=1;
 function radius(g){if(refForm!==state.form){refForm=state.form;innerR=Infinity;for(let i=0;i<180;i++){let p=point(i*TAU/180,Math.PI);innerR=Math.min(innerR,Math.hypot(p[0],p[1]))}}return g.mm*Math.PI*innerR/euSize/(g.set==='claw'?1:g.set==='flush'?.93:.86)}
 function fits(){return state.gems.every((g,i)=>state.gems.slice(0,i).every(o=>Math.hypot(...sub(point(g.t,g.u),point(o.t,o.u)))>(radius(g)+radius(o))*1.12))}
+const dotK=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function mountFrame(g){
+ const {t,u}=g,frame=surface(t,u);
+ if(state.form==='ridge'||state.form==='twist'){
+ const c=Math.cos(u),d=Math.sin(u)*(state.form==='ridge'?.21/.34:1);
+ let n=[Math.cos(t)*c,Math.sin(t)*c,d];
+ const x=frame.x;
+ frame.n=norm(sub(n,mul(x,dotK(x,n))));frame.y=norm(cross(frame.n,x));
+ }
+ return frame
+}
+function seatHeight(g,frame,r,ratio){
+ const {pos,n,x,y}=frame,band=meshes[0].arr;
+ const N=gl?152:88,M=gl?72:40,center=Math.floor(g.t*N/TAU),span=Math.ceil((r*1.65+.15)*N/TAU);
+ const width=r*1.035,side=width*ratio;
+ let high=0;
+ for(let q=center-span;q<=center+span;q++){
+ const row=((q%N)+N)%N*M*36;
+ for(let i=row;i<row+M*36;i+=18){
+ let loX=Infinity,hiX=-Infinity,loY=Infinity,hiY=-Infinity,top=-Infinity;
+ for(let k=i;k<i+18;k+=6){
+ let a=band[k]-pos[0],b=band[k+1]-pos[1],c=band[k+2]-pos[2];
+ let X=a*x[0]+b*x[1]+c*x[2],Y=a*y[0]+b*y[1]+c*y[2],Z=a*n[0]+b*n[1]+c*n[2];
+ loX=Math.min(loX,X);hiX=Math.max(hiX,X);loY=Math.min(loY,Y);hiY=Math.max(hiY,Y);top=Math.max(top,Z)
+ }
+ if(top>high&&loX<=width&&hiX>=-width&&loY<=side&&hiY>=-side)high=top;
+ }}
+ return high
+}
 function jewel(g){
-const {pos,n,x,y}=surface(g.t,g.u),r=radius(g),ratio=ratioK(g),claw=g.set==='claw',flush=g.set==='flush',step=g.cut==='step',metal=metals[state.metal];
+const frame=mountFrame(g),{n,x,y}=frame,r=radius(g),ratio=ratioK(g),claw=g.set==='claw',flush=g.set==='flush',step=g.cut==='step',metal=metals[state.metal];
+const crownBase=claw?.285:flush?.026:.145;
+const lift=Math.max(0,seatHeight(g,frame,r,ratio)+.006-r*crownBase);
+const pos=sum(frame.pos,mul(n,lift));
 const local=(a,b,h)=>sum(pos,sum(mul(n,h*r),sum(mul(x,a*r),mul(y,b*r*ratio))));
 const shape=step?[[1,.64],[.72,1],[-.72,1],[-1,.64],[-1,-.64],[-.72,-1],[.72,-1],[1,-.64]]:Array.from({length:24},(_,i)=>[Math.cos(i*TAU/24),Math.sin(i*TAU/24)]);
 let arr=[];
@@ -171,8 +218,9 @@ function tube(path,rad,closed){
  return Array.from({length:m},(_,k)=>{let a=k*TAU/m,dir=sum(mul(along,Math.cos(a)),mul(up,Math.sin(a)));return [sum(p,mul(dir,rad.width(i)*r)),dir]})});
  for(let i=0;i<(closed?N:N-1);i++)for(let j=0;j<m;j++){let a=verts[i],b=verts[(i+1)%N],k=(j+1)%m;for(let v of [a[j],a[k],b[k],a[j],b[k],b[j]])add(arr,v[0],v[1])}
 }
-const h=claw?.285:flush?.026:.145,s=claw?1:flush?.93:.86;
+const h=crownBase,s=claw?1:flush?.93:.86;
 if(claw){
+ if(lift>.025*r){layers([[.27,-lift/r-.085],[.35,-.06],[.41,.03]],true)}
  const wire=Math.min(.112,.067+.006/r);
  tube(shape.map(([a,b])=>local(a*.779,b*.779,.132)),{width:()=>wire*.6},true);
  for(let i=0;i<4;i++){
@@ -182,8 +230,8 @@ if(claw){
  tube(path.map(([d,z])=>local(d*a,d*b,z)),{axis:side,width:j=>wire*[1.22,1.22,1.16,1.08,1,.96,.93,.9,.89,.86,.82,.75,.58,.34,.018][j]},false)
  }
 }else{
- const foot=Math.min(.17,.043/r);
- layers([[.43,-foot],[.77,-foot*.68],[.93,-.052],[1,-.015],[1.01,h*.58],[1,h],[.966,h+.023],[flush?.908:.84,h+.023],[flush?.899:.838,h-.018]],false)
+ const foot=Math.min(.17,.043/r)+lift/r;
+ layers([[.001,-foot],[.43,-foot],[.77,-foot*.68],[.93,-.052],[1,-.015],[1.01,h*.58],[1,h],[.966,h+.023],[flush?.908:.84,h+.023],[flush?.899:.838,h-.018]],false)
 }
 mesh(arr,metal,1);arr=[];
 let crown=flush?.088:step?.22:.254;
@@ -194,10 +242,30 @@ let lastBand='';function regenerate(){let reuse=meshes.length&&lastBand===state.
 function spin(x,y,z){let a=Math.cos(rx),b=Math.sin(rx),c=Math.cos(ry),d=Math.sin(ry),e=Math.cos(rz),f=Math.sin(rz);[y,z]=[y*a-z*b,y*b+z*a];[x,z]=[x*c+z*d,-x*d+z*c];return [x*e-y*f,x*f+y*e,z]}
 let scale=.445;
 function project(p){let [x,y,z]=spin(...p),s=scale*Math.min(canvas.width,canvas.height)*.5/(1-z*.13);return [canvas.width/2+x*s,canvas.height/2-y*s,z]}
-function paint(){let list=[];ctx.clearRect(0,0,canvas.width,canvas.height);for(let {arr,color,metal} of meshes)for(let i=0;i<arr.length;i+=18){let a=project(arr.slice(i,i+3)),b=project(arr.slice(i+6,i+9)),c=project(arr.slice(i+12,i+15)),[x,y,z]=spin(...arr.slice(i+3,i+6));if(z<-.12)continue;let light=metal?.64+.24*y+.18*Math.cos(12*y+6*x)+.67*Math.pow(Math.max(0,1-Math.abs(x+.3)),15):.48+.5*z+.36*y+.3*Math.cos(14*x);list.push([a[2]+b[2]+c[2],a,b,c,'rgb('+color.map(v=>Math.round(255*light*v)).join(',')+')'])}
-list.sort((a,b)=>a[0]-b[0]);ctx.lineWidth=1.1;for(let [,a,b,c,col] of list){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.closePath();ctx.fillStyle=ctx.strokeStyle=col;ctx.fill();ctx.stroke()}}
+let frameK,zK;
+function paint(){
+ const W=canvas.width,H=canvas.height;
+ if(!frameK||frameK.width!==W||frameK.height!==H){frameK=ctx.createImageData(W,H);zK=new Float32Array(W*H)}
+ const pixels=frameK.data;pixels.fill(0);zK.fill(-Infinity);
+ for(let {arr,color,metal} of meshes)for(let i=0;i<arr.length;i+=18){
+ const a=project(arr.slice(i,i+3)),b=project(arr.slice(i+6,i+9)),c=project(arr.slice(i+12,i+15));
+ const dx=b[0]-a[0],dy=b[1]-a[1],ex=c[0]-a[0],ey=c[1]-a[1],det=dx*ey-dy*ex;
+ if(Math.abs(det)<.00001)continue;
+ const left=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),right=Math.min(W-1,Math.ceil(Math.max(a[0],b[0],c[0]))),top=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),bottom=Math.min(H-1,Math.ceil(Math.max(a[1],b[1],c[1])));
+ const light=k=>{let [x,y,z]=spin(arr[k],arr[k+1],arr[k+2]);return metal?.64+.24*y+.18*Math.cos(12*y+6*x)+.67*Math.pow(Math.max(0,1-Math.abs(x+.3)),15):.48+.5*z+.36*y+.3*Math.cos(14*x)};
+ let la=light(i+3),lb=light(i+9),lc=light(i+15),za=1/(1-a[2]*.13),zb=1/(1-b[2]*.13),zc=1/(1-c[2]*.13);
+ for(let Y=top;Y<=bottom;Y++)for(let X=left;X<=right;X++){
+ const u=((X+.5-a[0])*ey-(Y+.5-a[1])*ex)/det,v=((Y+.5-a[1])*dx-(X+.5-a[0])*dy)/det,w=1-u-v;
+ if(u<0||v<0||w<0)continue;
+ const p=Y*W+X,z=za*w+zb*u+zc*v;
+ if(z<=zK[p])continue;zK[p]=z;
+ const f=255*(la*w+lb*u+lc*v);
+ pixels[4*p]=f*color[0];pixels[4*p+1]=f*color[1];pixels[4*p+2]=f*color[2];pixels[4*p+3]=255
+ }}
+ ctx.putImageData(frameK,0,0)
+}
 function pick(px,py,bandOnly=false){let box=canvas.getBoundingClientRect(),x=(px-box.left)*canvas.width/box.width,y=(py-box.top)*canvas.height/box.height,hit=null,depth=-Infinity;
-for(let m of meshes){if(bandOnly&&m.owner>=0)continue;let a=m.arr,tag=[rx,ry,rz,canvas.width,canvas.height].join();if(m.tag!==tag){m.tag=tag;m.xy=[];for(let k=0;k<a.length;k+=6)m.xy.push(project(a.slice(k,k+3)))}for(let i=0;i<a.length;i+=18){let ix=i/6,A=m.xy[ix],B=m.xy[ix+1],C=m.xy[ix+2];if(x<Math.min(A[0],B[0],C[0])||x>Math.max(A[0],B[0],C[0])||y<Math.min(A[1],B[1],C[1])||y>Math.max(A[1],B[1],C[1]))continue;let dx=B[0]-A[0],dy=B[1]-A[1],ex=C[0]-A[0],ey=C[1]-A[1],det=dx*ey-dy*ex;if(Math.abs(det)<.00001)continue;let u=((x-A[0])*ey-(y-A[1])*ex)/det,v=((y-A[1])*dx-(x-A[0])*dy)/det;if(u<0||v<0||u+v>1)continue;let z=A[2]*(1-u-v)+B[2]*u+C[2]*v;if(z<=depth)continue;depth=z;hit={id:m.owner};if(m.owner<0){let [t0,u0]=solid[Math.floor(i/36)],first=i%36===0;hit.t=(t0+(first?u+v:u))*TAU/(gl?152:88);hit.u=(u0+(first?v:u+v))*TAU/(gl?44:24)}}}return hit}
+for(let m of meshes){if(bandOnly&&m.owner>=0)continue;let a=m.arr,tag=[rx,ry,rz,canvas.width,canvas.height].join();if(m.tag!==tag){m.tag=tag;m.xy=[];for(let k=0;k<a.length;k+=6)m.xy.push(project(a.slice(k,k+3)))}for(let i=0;i<a.length;i+=18){let ix=i/6,A=m.xy[ix],B=m.xy[ix+1],C=m.xy[ix+2];if(x<Math.min(A[0],B[0],C[0])||x>Math.max(A[0],B[0],C[0])||y<Math.min(A[1],B[1],C[1])||y>Math.max(A[1],B[1],C[1]))continue;let dx=B[0]-A[0],dy=B[1]-A[1],ex=C[0]-A[0],ey=C[1]-A[1],det=dx*ey-dy*ex;if(Math.abs(det)<.00001)continue;let u=((x-A[0])*ey-(y-A[1])*ex)/det,v=((y-A[1])*dx-(x-A[0])*dy)/det;if(u<0||v<0||u+v>1)continue;let z=A[2]*(1-u-v)+B[2]*u+C[2]*v;if(z<=depth)continue;depth=z;hit={id:m.owner};if(m.owner<0){let [t0,u0]=solid[Math.floor(i/36)],first=i%36===0;hit.t=(t0+(first?u+v:u))*TAU/(gl?152:88);hit.u=(u0+(first?v:u+v))*TAU/(gl?72:40)}}}return hit}
  function draw(){const dpr=Math.min(devicePixelRatio||1,2);const w=Math.round(canvas.clientWidth*dpr),h=Math.round(canvas.clientHeight*dpr);if(!w||!h)return;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}if(!gl){paint();return}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3f(uRot,rx,ry,rz);let ratio=w/h,s=scale;gl.uniform2f(uScale,s/Math.max(1,ratio),s*Math.min(1,ratio));meshes.forEach(m=>{gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,24,12);gl.uniform3fv(uBase,m.color);gl.uniform1f(uMetal,m.metal);gl.drawArrays(gl.TRIANGLES,0,m.count)})}
 function placeK(hit){if(!hit){$('#tip').textContent='Tap directly on the metal.';return}if(hit.id>=0){selectK(hit.id);return}let old=snapshotK();if(selected<0&&state.gems.length>=8){$('#tip').textContent='Eight stones maximum. Select one to edit.';return}let g={...tool,t:hit.t,u:onCentre?0:hit.u};if(selected<0){state.gems.push(g);selected=state.gems.length-1}else state.gems[selected]=g;commitK(old)}
 canvas.addEventListener('pointerdown',e=>{if(drag||e.button!==0)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId,hit:pick(e.clientX,e.clientY),moved:false};canvas.setPointerCapture(e.pointerId)});
@@ -209,7 +277,7 @@ canvas.onpointercancel=()=>{if(drag?.old){restoreK(drag.old);refreshConfig()}dra
 canvas.tabIndex=0;canvas.setAttribute('aria-label','Drag to rotate. Tap metal to place, or drag a stone. Arrow keys rotate. Enter sets a stone on the nearest outer edge.');
 canvas.onkeydown=e=>{if(e.key==='Enter'){let best={z:-Infinity};for(let j=0;j<90;j++){let t=j*TAU/90,z=spin(...point(t,.65))[2];if(z>best.z)best={id:-1,t,u:.65,z}}placeK(best);return}if(e.key.startsWith('Arrow')){e.preventDefault();ry+=(e.key==='ArrowLeft'?-.13:e.key==='ArrowRight'?.13:0);rx+=(e.key==='ArrowUp'?-.13:e.key==='ArrowDown'?.13:0);draw()}};
 $('#resetView').onclick=()=>{rx=1.03;ry=-.20;rz=-.14;draw()};
-function focusStone(i){let {t,u}=state.gems[i],n=surface(t,u).n;rx=Math.atan2(n[1],n[2]);ry=-Math.atan2(n[0],Math.hypot(n[1],n[2]));draw()}
+function focusStone(i){let n=mountFrame(state.gems[i]).n;rx=Math.atan2(n[1],n[2]);ry=-Math.atan2(n[0],Math.hypot(n[1],n[2]));draw()}
 function thumb(){draw();let c=document.createElement('canvas');c.width=c.height=160;let s=Math.min(canvas.width,canvas.height);c.getContext('2d').drawImage(canvas,(canvas.width-s)/2,(canvas.height-s)/2,s,s,0,0,160,160);return c.toDataURL('image/webp',.81)}
 new ResizeObserver(draw).observe(canvas);return {regenerate,fits,focusStone,thumb}
 })();
